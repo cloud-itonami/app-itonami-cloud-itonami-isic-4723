@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-4723
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.tobaccoretailoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-4723")
+  (:iri-base "https://itonami.cloud/ns/tobacco-retail-operations#")
+
+  (class :tobacco-retail-operations/RetailStore
+    (:extends [:kotoba/Resource])
+    (:implements [:tobacco-retail-operations/DomainGovernedArtifact])
+    (:primary-key :tobacco-retail-operations/entityId)
+    (:required [:tobacco-retail-operations/entityId :tobacco-retail-operations/storeName :tobacco-retail-operations/businessRegistrationNumber :tobacco-retail-operations/tobaccoRetailLicenseNumber :tobacco-retail-operations/licenseExpiryDate :tobacco-retail-operations/isVerified :tobacco-retail-operations/storeType])
+    (:invariant "A RetailStore is only eligible for proposal processing when both businessRegistrationNumber and tobaccoRetailLicenseNumber are non-empty AND")
+    (:meaning "Hard check — store credential validation"))
+
+  (class :tobacco-retail-operations/SalesRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:tobacco-retail-operations/DomainGovernedArtifact])
+    (:primary-key :tobacco-retail-operations/entityId)
+    (:required [:tobacco-retail-operations/entityId :tobacco-retail-operations/transactionId :tobacco-retail-operations/productSku :tobacco-retail-operations/quantitySold :tobacco-retail-operations/saleAmount :tobacco-retail-operations/ageVerified :tobacco-retail-operations/transactionTimestamp])
+    (:invariant "Every ActionType targeting a domain object must carry effect :propose; any other effect value is unconditionally rejected by the governor.")
+    (:meaning "Hard check — proposal-only effect constraint"))
+
+  (class :tobacco-retail-operations/StaffingOperation
+    (:extends [:kotoba/Resource])
+    (:implements [:tobacco-retail-operations/DomainGovernedArtifact])
+    (:primary-key :tobacco-retail-operations/entityId)
+    (:required [:tobacco-retail-operations/entityId :tobacco-retail-operations/shiftDate :tobacco-retail-operations/shiftStart :tobacco-retail-operations/shiftEnd :tobacco-retail-operations/assignedStaffCount :tobacco-retail-operations/certifiedStaffCount :tobacco-retail-operations/operationStatus])
+    (:invariant "No proposal may finalize an age-verification override, directly operate an age-verification or ID-scanning terminal, or invoke tobacco-retai")
+    (:meaning "Hard check — prohibited operation scope"))
+
+  (class :tobacco-retail-operations/SupplyOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:tobacco-retail-operations/DomainGovernedArtifact])
+    (:primary-key :tobacco-retail-operations/entityId)
+    (:required [:tobacco-retail-operations/entityId :tobacco-retail-operations/orderReference :tobacco-retail-operations/distributorLicenseNumber :tobacco-retail-operations/totalUnitsOrdered :tobacco-retail-operations/orderAmount :tobacco-retail-operations/expectedDeliveryDate :tobacco-retail-operations/orderStatus])
+    (:invariant "Advisor trust is earned through structured oversight cycles: proposal → advise → govern → decide → commit|hold|escalate. Trust scores are re")
+    (:meaning "Governor trust model"))
+
+  (class :tobacco-retail-operations/ComplianceConcern
+    (:extends [:kotoba/Resource])
+    (:implements [:tobacco-retail-operations/DomainGovernedArtifact])
+    (:primary-key :tobacco-retail-operations/entityId)
+    (:required [:tobacco-retail-operations/entityId :tobacco-retail-operations/concernType :tobacco-retail-operations/severity :tobacco-retail-operations/reportedAt :tobacco-retail-operations/resolvedAt :tobacco-retail-operations/isResolved :tobacco-retail-operations/governorDecision])
+    (:invariant "Once a GovernorDecision is recorded, its fields are immutable; no subsequent action may modify decisionOutcome, rationale, or decidedAt.")
+    (:meaning "Audit integrity constraint"))
+
+  (class :tobacco-retail-operations/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:tobacco-retail-operations/DomainGovernedArtifact])
+    (:primary-key :tobacco-retail-operations/entityId)
+    (:required [:tobacco-retail-operations/entityId :tobacco-retail-operations/decisionId :tobacco-retail-operations/proposalId :tobacco-retail-operations/decisionOutcome :tobacco-retail-operations/rationale :tobacco-retail-operations/decidedAt :tobacco-retail-operations/advisorTrustScore])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit-ledger entry recording a governor ruling on a proposal."))
+
+  (relation :tobacco-retail-operations/storeSalesRecords
+    (:from :tobacco-retail-operations/RetailStore)
+    (:to :tobacco-retail-operations/SalesRecord)
+    (:foreign-key :tobacco-retail-operations/entityId))
+
+  (relation :tobacco-retail-operations/storeStaffingOperations
+    (:from :tobacco-retail-operations/RetailStore)
+    (:to :tobacco-retail-operations/StaffingOperation)
+    (:foreign-key :tobacco-retail-operations/entityId))
+
+  (relation :tobacco-retail-operations/storeSupplyOrders
+    (:from :tobacco-retail-operations/RetailStore)
+    (:to :tobacco-retail-operations/SupplyOrder)
+    (:foreign-key :tobacco-retail-operations/entityId))
+
+  (relation :tobacco-retail-operations/storeComplianceConcerns
+    (:from :tobacco-retail-operations/RetailStore)
+    (:to :tobacco-retail-operations/ComplianceConcern)
+    (:foreign-key :tobacco-retail-operations/entityId))
+
+  (relation :tobacco-retail-operations/concernGovernorDecisions
+    (:from :tobacco-retail-operations/ComplianceConcern)
+    (:to :tobacco-retail-operations/GovernorDecision)
+    (:foreign-key :tobacco-retail-operations/entityId))
+
+  (action :tobacco-retail-operations/log-sales-record
+    (:target :tobacco-retail-operations/SalesRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Propose a new sales record for a retail store transaction, subject to governor approval."))
+
+  (action :tobacco-retail-operations/schedule-staffing-operation
+    (:target :tobacco-retail-operations/StaffingOperation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Propose a staffing shift assignment for a retail store, requiring governor review."))
+
+  (action :tobacco-retail-operations/coordinate-supply-order
+    (:target :tobacco-retail-operations/SupplyOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Propose a new supply order from a licensed distributor for a retail store."))
+
+  (action :tobacco-retail-operations/flag-compliance-concern
+    (:target :tobacco-retail-operations/ComplianceConcern)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Raise a regulatory or age-verification concern for governor adjudication."))
+
+  (action :tobacco-retail-operations/record-governor-decision
+    (:target :tobacco-retail-operations/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Commit an immutable governor ruling (commit, hold, or escalate) to the audit ledger."))
+
+  (action :tobacco-retail-operations/verify-store-credentials
+    (:target :tobacco-retail-operations/RetailStore)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Validate that a store's business registration and tobacco retail license are independently registered and current."))
+
+)
