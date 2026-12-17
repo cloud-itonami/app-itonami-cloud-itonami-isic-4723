@@ -1,6 +1,6 @@
-export { ComplianceConcern } from './objects/ComplianceConcern.js';
-export { GovernorDecision } from './objects/GovernorDecision.js';
-export { RetailStore } from './objects/RetailStore.js';
-export { SalesRecord } from './objects/SalesRecord.js';
-export { StaffingOperation } from './objects/StaffingOperation.js';
-export { SupplyOrder } from './objects/SupplyOrder.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isic4723ConceptNode } from './objects/Isic4723ConceptNode.js';
+export { Isic4723CrosswalkEdge } from './objects/Isic4723CrosswalkEdge.js';
+export { Isic4723Receipt } from './objects/Isic4723Receipt.js';
+export { Isic4723SchemeEntry } from './objects/Isic4723SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

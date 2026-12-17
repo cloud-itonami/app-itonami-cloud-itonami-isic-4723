@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RetailStore } from './RetailStore.js';
+import type { Isic4723SchemeEntry } from './Isic4723SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace StaffingOperation {
+export namespace Isic4723Receipt {
   export type PropertyKeys =
-    | 'assignedStaffCount'
-    | 'certifiedStaffCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'operationStatus'
-    | 'shiftDate'
-    | 'shiftEnd'
-    | 'shiftStart'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly store: $SingleLinkAccessor<RetailStore>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic4723SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssignedStaffCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assignedStaffCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CertifiedStaffCount'
-     */
-    readonly certifiedStaffCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,12 +58,6 @@ export namespace StaffingOperation {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -81,27 +70,39 @@ export namespace StaffingOperation {
     /**
      *   property status: active
      *
-     *   display name: 'OperationStatus'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly operationStatus: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShiftDate'
+     *   display name: 'ReceiptId'
      */
-    readonly shiftDate: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ShiftEnd'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly shiftEnd: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShiftStart'
+     *   display name: 'RootCid'
      */
-    readonly shiftStart: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace StaffingOperation {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<StaffingOperation, StaffingOperation.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4723Receipt, Isic4723Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StaffingOperation.Props = keyof StaffingOperation.Props,
-  > = $Osdk.Instance<StaffingOperation, OPTIONS, K>;
+    K extends keyof Isic4723Receipt.Props = keyof Isic4723Receipt.Props,
+  > = $Osdk.Instance<Isic4723Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StaffingOperation.Props = keyof StaffingOperation.Props,
+    K extends keyof Isic4723Receipt.Props = keyof Isic4723Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface StaffingOperation extends $ObjectTypeDefinition {
+export interface Isic4723Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'StaffingOperation';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic4723Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: StaffingOperation.ObjectSet;
-    props: StaffingOperation.Props;
-    linksType: StaffingOperation.Links;
-    strictProps: StaffingOperation.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'StaffingOperation';
-    description: 'A scheduled staffing shift or operational assignment for store personnel.';
-    displayName: 'Staffing Operation';
+    objectSet: Isic4723Receipt.ObjectSet;
+    props: Isic4723Receipt.Props;
+    linksType: Isic4723Receipt.Links;
+    strictProps: Isic4723Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic4723Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-4723.';
+    displayName: 'ISIC-4723 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +160,24 @@ export interface StaffingOperation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      store: $ObjectMetadata.Link<RetailStore, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic4723SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssignedStaffCount'
+       *   display name: 'CanonicalTargetId'
        */
-      assignedStaffCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CertifiedStaffCount'
-       */
-      certifiedStaffCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,12 +193,6 @@ export interface StaffingOperation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -210,27 +205,39 @@ export interface StaffingOperation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OperationStatus'
+       *   display name: 'OntologyVerificationState'
        */
-      operationStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShiftDate'
+       *   display name: 'ReceiptId'
        */
-      shiftDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShiftEnd'
+       *   display name: 'RepositoryAnchorId'
        */
-      shiftEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShiftStart'
+       *   display name: 'RootCid'
        */
-      shiftStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface StaffingOperation extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.StaffingOperation';
+    rid: 'ri.Isic4723Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const StaffingOperation = {
+export const Isic4723Receipt = {
   type: 'object',
-  apiName: 'StaffingOperation',
+  apiName: 'Isic4723Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.StaffingOperation',
+    rid: 'ri.Isic4723Receipt',
   },
-} satisfies StaffingOperation & { internalDoNotUseMetadata: { rid: string } } as StaffingOperation;
+} satisfies Isic4723Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic4723Receipt;
